@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services – HealthKenya</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#1a6b4a;--green-mid:#2d8f64;--green-light:#e8f5ee;--green-pale:#f4fbf7;--accent:#e8533a;--text:#1a1f1c;--muted:#556b61;--border:#d0e6d8;--white:#ffffff;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--white);}
+  nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(255,255,255,0.96);border-bottom:1px solid var(--border);}
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .logo-icon{width:36px;height:36px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+  .logo-icon svg{width:20px;height:20px;fill:white;}
+  .logo-text{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--green);}
+  .logo-text span{color:var(--accent);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{text-decoration:none;font-size:0.9rem;font-weight:500;color:var(--muted);transition:color 0.2s;}
+  .nav-links a:hover,.nav-links a.active{color:var(--green);}
+  .nav-cta{background:var(--green);color:white;padding:8px 20px;border-radius:6px;text-decoration:none;font-size:0.88rem;font-weight:600;}
+  .page-hero{padding:120px 2rem 60px;background:var(--green-pale);text-align:center;}
+  .page-hero h1{font-family:'DM Serif Display',serif;font-size:2.8rem;margin-bottom:0.8rem;}
+  .page-hero p{color:var(--muted);font-size:1.05rem;max-width:600px;margin:0 auto;}
+  .section{max-width:1100px;margin:0 auto;padding:4rem 2rem;}
+  h2{font-family:'DM Serif Display',serif;font-size:2rem;margin-bottom:1rem;}
+
+  /* TABS */
+  .tabs{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:0;}
+  .tab-btn{padding:10px 20px;border:none;background:none;font-size:0.9rem;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;transition:all 0.2s;}
+  .tab-btn.active{color:var(--green);border-bottom-color:var(--green);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* TABLE */
+  .tbl-wrap{overflow-x:auto;}
+  table{width:100%;border-collapse:collapse;font-size:0.9rem;}
+  th{background:var(--green);color:white;padding:12px 16px;text-align:left;font-weight:500;}
+  td{padding:12px 16px;border-bottom:1px solid var(--border);}
+  tr:hover td{background:var(--green-pale);}
+  .badge{display:inline-block;font-size:0.75rem;padding:3px 10px;border-radius:99px;font-weight:500;}
+  .badge-free{background:#e8f5ee;color:#1a6b4a;}
+  .badge-paid{background:#fef3e8;color:#8b5a00;}
+  .badge-urgent{background:#fdecea;color:#c0392b;}
+
+  /* DISEASE LIST */
+  .disease-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;}
+  .disease-card{border:1px solid var(--border);border-radius:12px;padding:1.2rem;transition:all 0.2s;cursor:pointer;}
+  .disease-card:hover{border-color:var(--green);box-shadow:0 4px 20px rgba(26,107,74,0.1);}
+  .disease-card h3{font-size:1rem;margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+  .disease-card p{font-size:0.84rem;color:var(--muted);line-height:1.5;}
+  .disease-card .expand-content{display:none;margin-top:10px;font-size:0.84rem;color:var(--text);line-height:1.6;border-top:1px solid var(--border);padding-top:10px;}
+  .disease-card.open .expand-content{display:block;}
+  .severity{font-size:0.72rem;padding:2px 8px;border-radius:99px;font-weight:600;}
+  .sev-high{background:#fdecea;color:#c0392b;}
+  .sev-med{background:#fef3e8;color:#8b5a00;}
+  .sev-low{background:#e8f5ee;color:#1a6b4a;}
+
+  /* SYMPTOM CHECKER */
+  .checker-box{background:var(--green-pale);border:1px solid var(--border);border-radius:16px;padding:2rem;}
+  .symptom-list{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0;}
+  .symptom-chip{padding:8px 14px;border:1.5px solid var(--border);border-radius:99px;font-size:0.85rem;cursor:pointer;transition:all 0.15s;background:white;color:var(--muted);}
+  .symptom-chip.selected{background:var(--green);color:white;border-color:var(--green);}
+  .check-btn{background:var(--green);color:white;border:none;padding:12px 28px;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;margin-top:1rem;}
+  .check-btn:hover{background:var(--green-mid);}
+  .result-box{display:none;margin-top:1.5rem;padding:1.2rem;border-radius:10px;font-size:0.9rem;line-height:1.6;}
+
+  /* EMERGENCY */
+  .emergency-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+  .emg-card{background:var(--accent);color:white;border-radius:12px;padding:1.5rem;text-align:center;}
+  .emg-card .num{font-family:'DM Serif Display',serif;font-size:2rem;margin:0.5rem 0;}
+  .emg-card .desc{font-size:0.85rem;opacity:0.85;}
+  .emg-card .icon{font-size:2rem;}
+
+  footer{background:var(--text);color:rgba(255,255,255,0.7);text-align:center;padding:2rem;font-size:0.85rem;margin-top:4rem;}
+  footer strong{color:white;}
+  footer a{color:rgba(255,255,255,0.5);text-decoration:none;margin:0 0.5rem;}
+  .footer-links{margin-bottom:0.8rem;}
+  @media(max-width:768px){.nav-links{display:none;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+      <span class="logo-text">Health<span>Kenya</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Book Appointment</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>Health Services</h1>
+  <p>Browse available health services, common diseases, facilities near you, and emergency contacts across Kenya.</p>
+</div>
+
+<section class="section">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('facilities')">🏥 Health Facilities</button>
+    <button class="tab-btn" onclick="showTab('diseases')">🦠 Common Diseases</button>
+    <button class="tab-btn" onclick="showTab('checker')">🩺 Symptom Checker</button>
+    <button class="tab-btn" onclick="showTab('emergency')" id="emergency">🚨 Emergency</button>
+  </div>
+
+  <!-- FACILITIES TAB -->
+  <div class="tab-panel active" id="tab-facilities">
+    <h2>Health Facilities in Kenya</h2>
+    <p style="color:var(--muted);margin-bottom:1.5rem;">A selection of key public and private health facilities. Filter by county:</p>
+    <div style="margin-bottom:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;" id="filterBtns"></div>
+    <div class="tbl-wrap">
+      <table id="facilitiesTable">
+        <thead><tr><th>Facility Name</th><th>County</th><th>Type</th><th>Services</th><th>Cost</th></tr></thead>
+        <tbody id="facilitiesTbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DISEASES TAB -->
+  <div class="tab-panel" id="tab-diseases">
+    <h2>Common Diseases in Kenya</h2>
+    <p style="color:var(--muted);margin-bottom:1.5rem;">Click any disease card to learn about symptoms, prevention, and treatment.</p>
+    <div class="disease-grid" id="diseaseGrid"></div>
+  </div>
+
+  <!-- SYMPTOM CHECKER TAB -->
+  <div class="tab-panel" id="tab-checker">
+    <h2>Symptom Checker</h2>
+    <p style="color:var(--muted);margin-bottom:1.5rem;">Select your symptoms below. This tool provides general guidance only — always consult a qualified doctor.</p>
+    <div class="checker-box">
+      <strong>Select all symptoms you are experiencing:</strong>
+      <div class="symptom-list" id="symptomList"></div>
+      <button class="check-btn" onclick="checkSymptoms()">Check Symptoms →</button>
+      <div class="result-box" id="resultBox"></div>
+    </div>
+  </div>
+
+  <!-- EMERGENCY TAB -->
+  <div class="tab-panel" id="tab-emergency">
+    <h2>Emergency Contacts</h2>
+    <p style="color:var(--muted);margin-bottom:1.5rem;">In case of a medical emergency, contact these numbers immediately.</p>
+    <div class="emergency-grid">
+      <div class="emg-card"><div class="icon">🚑</div><div class="num">999 / 112</div><div>National Emergency<br><span class="desc">Police, Fire, Ambulance</span></div></div>
+      <div class="emg-card"><div class="icon">🏥</div><div class="num">0722 204 243</div><div>Kenyatta National Hospital<br><span class="desc">Nairobi — 24hr Casualty</span></div></div>
+      <div class="emg-card"><div class="icon">☎️</div><div class="num">1199</div><div>NHIF Helpline<br><span class="desc">Insurance queries & claims</span></div></div>
+      <div class="emg-card"><div class="icon">💊</div><div class="num">0800 720 021</div><div>Poison Control<br><span class="desc">Kenya Poisons Info Centre</span></div></div>
+    </div>
+    <br>
+    <h2>Signs That Need Immediate Emergency Care</h2>
+    <ul style="margin-top:1rem;padding-left:1.5rem;line-height:2;color:var(--muted);">
+      <li>Difficulty breathing or shortness of breath</li>
+      <li>Chest pain or pressure lasting more than a few minutes</li>
+      <li>Sudden confusion, trouble speaking, or facial drooping (stroke signs)</li>
+      <li>Severe bleeding that won't stop</li>
+      <li>High fever (above 39.5°C) with stiff neck or rash</li>
+      <li>Severe allergic reaction (swollen throat, hives, collapse)</li>
+      <li>Loss of consciousness or unresponsiveness</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a> <a href="about.html">About</a> <a href="services.html">Services</a> <a href="gallery.html">Gallery</a> <a href="contact.html">Contact</a>
+  </div>
+  <strong>Samuel Mugo</strong> &nbsp;|&nbsp; Reg No: BCS-05-0044/2024 &nbsp;|&nbsp; &copy; 2026 HealthKenya. All rights reserved.
+</footer>
+
+<script>
+// TAB SWITCHING
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// FACILITIES DATA
+const facilities = [
+  { name: "Kenyatta National Hospital", county: "Nairobi", type: "National Referral", services: "All specialties, ICU, Surgery", cost: "paid" },
+  { name: "Pumwani Maternity Hospital", county: "Nairobi", type: "Specialist", services: "Maternity, Neonatal", cost: "free" },
+  { name: "Moi Teaching & Referral", county: "Uasin Gishu", type: "National Referral", services: "All specialties, Teaching", cost: "paid" },
+  { name: "Coast General Hospital", county: "Mombasa", type: "County Referral", services: "General, Surgery, Paediatrics", cost: "paid" },
+  { name: "Nakuru Level 5 Hospital", county: "Nakuru", type: "County Referral", services: "General, Maternity, ICU", cost: "paid" },
+  { name: "Kisumu County Referral", county: "Kisumu", type: "County Referral", services: "General, HIV/AIDS, TB", cost: "free" },
+  { name: "Aga Khan Hospital Nairobi", county: "Nairobi", type: "Private", services: "All specialties, Oncology", cost: "paid" },
+  { name: "MP Shah Hospital", county: "Nairobi", type: "Private", services: "General, Cardiology, Radiology", cost: "paid" },
+];
+
+const counties = [...new Set(facilities.map(f => f.county))];
+const filterBtns = document.getElementById('filterBtns');
+let activeCounty = 'All';
+
+function renderFacilities(filter) {
+  const tbody = document.getElementById('facilitiesTbody');
+  const data = filter === 'All' ? facilities : facilities.filter(f => f.county === filter);
+  tbody.innerHTML = data.map(f => `
+    <tr>
+      <td><strong>${f.name}</strong></td>
+      <td>${f.county}</td>
+      <td>${f.type}</td>
+      <td>${f.services}</td>
+      <td><span class="badge badge-${f.cost}">${f.cost === 'free' ? 'Free / NHIF' : 'Paid'}</span></td>
+    </tr>`).join('');
+}
+
+filterBtns.innerHTML = ['All', ...counties].map(c =>
+  `<button class="symptom-chip ${c==='All'?'selected':''}" onclick="filterFacility('${c}',this)">${c}</button>`).join('');
+renderFacilities('All');
+
+function filterFacility(county, btn) {
+  document.querySelectorAll('#filterBtns .symptom-chip').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  renderFacilities(county);
+}
+
+// DISEASES
+const diseases = [
+  { name: "Malaria", icon: "🦟", sev: "high", desc: "Parasitic infection spread by Anopheles mosquitoes. Leading cause of illness in Kenya.", details: "Symptoms: Fever, chills, headache, vomiting. Prevention: Sleep under treated nets, use repellents. Treatment: Artemisinin-based combination therapy (ACT) prescribed by a doctor." },
+  { name: "Tuberculosis (TB)", icon: "🫁", sev: "high", desc: "Bacterial infection affecting the lungs, spread through airborne droplets.", details: "Symptoms: Persistent cough (3+ weeks), night sweats, weight loss. Treatment: 6-month DOTS therapy — free at all public health facilities." },
+  { name: "Typhoid Fever", icon: "🌡️", sev: "med", desc: "Bacterial infection from contaminated food or water, common in peri-urban areas.", details: "Symptoms: Sustained fever, weakness, abdominal pain. Prevention: Drink boiled or treated water, wash hands before eating." },
+  { name: "Cholera", icon: "💧", sev: "high", desc: "Acute diarrheal infection caused by contaminated water. Can be rapidly fatal.", details: "Symptoms: Profuse watery diarrhea, vomiting, dehydration. Emergency: Go to hospital immediately. ORS solution is first aid." },
+  { name: "Diabetes", icon: "🩸", sev: "med", desc: "Chronic condition affecting how the body regulates blood sugar. Rising rapidly in Kenya.", details: "Symptoms: Excessive thirst, frequent urination, blurred vision. Management: Diet control, exercise, medication. Get tested annually." },
+  { name: "Hypertension", icon: "❤️", sev: "med", desc: "High blood pressure — a silent killer. Affects 1 in 3 adult Kenyans.", details: "Often has no symptoms. Risk factors: Obesity, salt intake, stress, smoking. Prevention: Regular checks, reduce salt, exercise." },
+  { name: "HIV/AIDS", icon: "🎗️", sev: "high", desc: "Chronic viral condition managed with antiretroviral therapy. Testing is free nationwide.", details: "Testing: Free at all public clinics. Treatment: Free ARVs available at all Level 4+ facilities. With treatment, people live long healthy lives." },
+  { name: "Pneumonia", icon: "🫂", sev: "med", desc: "Infection of the lungs — leading cause of death in children under 5 in Kenya.", details: "Symptoms: Cough, fever, difficulty breathing. Prevention: Pneumococcal vaccine (PCV) for children. Treatment: Antibiotics as prescribed." },
+];
+
+const dGrid = document.getElementById('diseaseGrid');
+diseases.forEach((d, i) => {
+  const card = document.createElement('div');
+  card.className = 'disease-card';
+  card.innerHTML = `<h3>${d.icon} ${d.name} <span class="severity sev-${d.sev}">${d.sev === 'high' ? 'High Risk' : d.sev === 'med' ? 'Moderate' : 'Low Risk'}</span></h3><p>${d.desc}</p><div class="expand-content">${d.details}</div>`;
+  card.onclick = () => card.classList.toggle('open');
+  dGrid.appendChild(card);
+});
+
+// SYMPTOM CHECKER
+const symptoms = ["Fever", "Headache", "Cough", "Diarrhoea", "Vomiting", "Fatigue", "Chest pain", "Joint pain", "Rash", "Difficulty breathing", "Weight loss", "Night sweats", "Abdominal pain", "Frequent urination"];
+const selected = new Set();
+const sList = document.getElementById('symptomList');
+symptoms.forEach(s => {
+  const chip = document.createElement('span');
+  chip.className = 'symptom-chip';
+  chip.textContent = s;
+  chip.onclick = () => { chip.classList.toggle('selected'); selected.has(s) ? selected.delete(s) : selected.add(s); };
+  sList.appendChild(chip);
+});
+
+function checkSymptoms() {
+  const box = document.getElementById('resultBox');
+  if (selected.size === 0) { box.style.display='block'; box.style.background='#fef3e8'; box.innerHTML='<strong>⚠️ Please select at least one symptom.</strong>'; return; }
+  let result = '', color = '#e8f5ee', icon = '✅';
+  if (selected.has('Chest pain') || selected.has('Difficulty breathing')) { result = '🚨 <strong>Seek emergency care immediately.</strong> Chest pain and breathing difficulties can indicate serious cardiac or respiratory conditions.'; color='#fdecea'; icon='🚨'; }
+  else if (selected.has('Fever') && selected.has('Headache') && selected.has('Joint pain')) { result = '🦟 <strong>Possible Malaria.</strong> These symptoms are consistent with malaria. Visit your nearest health facility for a rapid malaria test. Do not self-medicate.'; color='#fef3e8'; }
+  else if (selected.has('Cough') && selected.has('Night sweats') && selected.has('Weight loss')) { result = '🫁 <strong>Possible Tuberculosis (TB).</strong> These are classic TB symptoms. Visit a health facility for a free TB test. TB is curable with the right treatment.'; color='#fef3e8'; }
+  else if (selected.has('Diarrhoea') && selected.has('Vomiting')) { result = '💧 <strong>Possible Gastroenteritis or Cholera.</strong> Drink oral rehydration solution (ORS) immediately and seek medical attention, especially if diarrhoea is severe or watery.'; color='#fef3e8'; }
+  else if (selected.has('Frequent urination') && selected.has('Fatigue')) { result = '🩸 <strong>Possible Diabetes.</strong> These symptoms may indicate high blood sugar. Visit a clinic for a free blood glucose test.'; color='#e8f5ee'; }
+  else { result = '🩺 <strong>General symptoms detected.</strong> Your symptoms may have several causes. We recommend visiting your nearest health facility for proper diagnosis. Do not self-medicate.'; color='#e8f5ee'; }
+  box.style.display='block'; box.style.background=color; box.innerHTML=result + '<br><br><em style="font-size:0.82rem;color:var(--muted);">⚠️ This tool does not replace professional medical advice. Always consult a qualified doctor.</em>';
+}
+
+// Check if emergency hash
+if (window.location.hash === '#emergency') { showTab('emergency'); }
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Report – HealthKenya | Samuel Mugo</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#1a6b4a;--green-light:#e8f5ee;--green-pale:#f4fbf7;--accent:#e8533a;--text:#1a1f1c;--muted:#556b61;--border:#d0e6d8;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;max-width:860px;margin:0 auto;padding:3rem 2rem 6rem;}
+  h1{font-family:'DM Serif Display',serif;font-size:2.4rem;margin-bottom:0.5rem;color:var(--green);}
+  h2{font-family:'DM Serif Display',serif;font-size:1.6rem;margin:2.5rem 0 0.8rem;color:var(--text);padding-bottom:0.4rem;border-bottom:2px solid var(--green-light);}
+  h3{font-size:1rem;font-weight:600;margin:1.2rem 0 0.4rem;color:var(--green);}
+  p{line-height:1.8;color:var(--muted);margin-bottom:0.8rem;font-size:0.95rem;}
+  ul,ol{padding-left:1.5rem;color:var(--muted);font-size:0.95rem;line-height:1.9;margin-bottom:0.8rem;}
+  .meta{font-size:0.88rem;color:var(--muted);margin-bottom:2.5rem;padding:1rem 1.2rem;background:var(--green-pale);border-left:4px solid var(--green);border-radius:0 8px 8px 0;}
+  .meta strong{color:var(--text);}
+  .page-row{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;padding:0.9rem 1rem;border:1px solid var(--border);border-radius:10px;margin-bottom:0.6rem;align-items:start;}
+  .page-row .num{font-family:'DM Serif Display',serif;font-size:1.3rem;color:var(--green);line-height:1;}
+  .page-row .title{font-weight:600;font-size:0.95rem;margin-bottom:3px;}
+  .page-row .desc{font-size:0.84rem;color:var(--muted);}
+  .page-row .tag{background:var(--green-light);color:var(--green);font-size:0.75rem;font-weight:600;padding:3px 10px;border-radius:99px;white-space:nowrap;align-self:start;}
+  .concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;margin-bottom:1rem;}
+  .concept-item{background:var(--green-pale);border-radius:8px;padding:0.8rem 1rem;font-size:0.88rem;}
+  .concept-item strong{display:block;font-size:0.82rem;color:var(--green);margin-bottom:3px;}
+  .hosting-row{border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.6rem;}
+  .hosting-row h3{margin-top:0;margin-bottom:0.3rem;}
+  table{width:100%;border-collapse:collapse;font-size:0.88rem;margin-bottom:1rem;}
+  th{background:var(--green);color:white;padding:10px 14px;text-align:left;font-weight:500;}
+  td{padding:9px 14px;border-bottom:1px solid var(--border);}
+  tr:last-child td{border-bottom:none;}
+  .highlight{background:var(--green);color:white;padding:1.2rem 1.5rem;border-radius:10px;margin:1.5rem 0;}
+  .highlight p{color:rgba(255,255,255,0.85);margin:0;}
+  .highlight strong{color:white;}
+  @media(max-width:600px){.concept-grid{grid-template-columns:1fr;}.page-row{grid-template-columns:auto 1fr;}.page-row .tag{grid-column:span 2;}}
+</style>
+</head>
+<body>
+
+<h1>HealthKenya — Project Report</h1>
+<div class="meta">
+  <strong>Student Name:</strong> Samuel Mugo &nbsp;|&nbsp;
+  <strong>Reg. No:</strong> BCS-05-0044/2024 &nbsp;|&nbsp;
+  <strong>Year:</strong> 2024
+</div>
+
+<h2>1. Problem Identification</h2>
+<p>Kenya faces a persistent health information gap: millions of citizens lack access to reliable, locally relevant medical information. This results in delayed care-seeking, widespread medical misinformation spread through social media and word of mouth, and poor health outcomes especially in peri-urban and rural areas.</p>
+<p>HealthKenya is a web-based Health Information System designed to bridge this gap by providing free, trusted, and accessible health content to all Kenyans. It targets both general users seeking health knowledge and caregivers managing the health of family members.</p>
+
+<div class="highlight">
+  <p><strong>Core Problem Solved:</strong> "How can we make accurate, locally relevant health information accessible to every Kenyan with an internet connection, regardless of their location or technical literacy?"</p>
+</div>
+
+<h2>2. Website Pages — Structure & Purpose</h2>
+
+<div class="page-row">
+  <div class="num">01</div>
+  <div><div class="title">Home Page (index.html)</div><div class="desc">Introduces HealthKenya with a hero section, health statistics, rotating daily health tip (JavaScript-driven), a scrolling ticker with health messages, a dismissible health advisory alert, and quick-navigation cards to all sections.</div></div>
+  <div class="tag">Navigation & Introduction</div>
+</div>
+<div class="page-row">
+  <div class="num">02</div>
+  <div><div class="title">About Page (about.html)</div><div class="desc">Covers the organization's mission, values, statistical impact, historical timeline, and an interactive team section where clicking cards reveals staff biographies using JavaScript DOM manipulation.</div></div>
+  <div class="tag">Information & Structure</div>
+</div>
+<div class="page-row">
+  <div class="num">03</div>
+  <div><div class="title">Services Page (services.html)</div><div class="desc">Four-tab interface covering: (1) filterable health facilities table, (2) expandable disease information cards, (3) a JavaScript-powered symptom checker with conditional diagnosis logic, and (4) emergency contacts and signs list.</div></div>
+  <div class="tag">Tables, Lists, Interactivity</div>
+</div>
+<div class="page-row">
+  <div class="num">04</div>
+  <div><div class="title">Gallery Page (gallery.html)</div><div class="desc">Filterable image gallery with lightbox modal, a health education video section with playlist, and simulated audio health bulletin player with animated progress bars — demonstrating multimedia embedding concepts.</div></div>
+  <div class="tag">Images, Video, Audio</div>
+</div>
+<div class="page-row">
+  <div class="num">05</div>
+  <div><div class="title">Contact Page (contact.html)</div><div class="desc">Three-tab form interface: General Enquiry, Appointment Booking, and Feedback. All forms include full JavaScript validation (email regex, phone number format, date constraints, character counters, star rating) with user-friendly error messaging and success confirmation.</div></div>
+  <div class="tag">Forms & Validation</div>
+</div>
+
+<h2>3. HTML Concepts Applied</h2>
+<div class="concept-grid">
+  <div class="concept-item"><strong>Semantic Structure</strong> DOCTYPE, html, head, body, nav, section, footer used correctly on all pages.</div>
+  <div class="concept-item"><strong>Tables</strong> Health facilities table on Services page with thead/tbody; office hours table on Contact page.</div>
+  <div class="concept-item"><strong>Forms</strong> Input, select, textarea, date, tel, email types with labels, placeholders, and required attributes.</div>
+  <div class="concept-item"><strong>Lists</strong> Ordered and unordered lists used for navigation, values, and emergency signs.</div>
+  <div class="concept-item"><strong>Hyperlinks</strong> Internal navigation links on all pages; external social media links on Contact page.</div>
+  <div class="concept-item"><strong>Images & Graphics</strong> Gallery with image placeholders (emoji-based for demo); SVG icon in logo; CSS-based visual elements.</div>
+  <div class="concept-item"><strong>Audio</strong> Simulated audio player with play/pause controls and animated progress bar on Gallery page.</div>
+  <div class="concept-item"><strong>Video</strong> Video playlist interface with embed placeholder (iframe-ready) on Gallery page.</div>
+  <div class="concept-item"><strong>Meta Tags</strong> Charset, viewport, and title tags on all pages for SEO and mobile support.</div>
+  <div class="concept-item"><strong>Navigation</strong> Fixed responsive navigation bar consistent across all 5 pages with active-state highlighting.</div>
+</div>
+
+<h2>4. JavaScript Functionality</h2>
+
+<h3>Control Structures</h3>
+<p>Conditional statements (<code>if/else</code>) power the symptom checker on the Services page — symptoms are evaluated with boolean logic to produce one of five possible health recommendations. Switch-like conditions also control tab display.</p>
+
+<h3>Functions</h3>
+<ul>
+  <li><code>showTab(id)</code> — Controls multi-tab panel switching on the Services page.</li>
+  <li><code>submitGeneral()</code>, <code>submitAppointment()</code>, <code>submitFeedback()</code> — Form validation functions with field-level error display.</li>
+  <li><code>renderGallery()</code> — Dynamically renders filtered image gallery from a data array.</li>
+  <li><code>toggleAudio(i)</code> — Simulates audio play/pause with setInterval-based progress animation.</li>
+  <li><code>checkSymptoms()</code> — Evaluates selected symptoms and returns a tailored health recommendation.</li>
+  <li><code>toggleCard(i)</code> — Expands/collapses team bios and disease information cards.</li>
+  <li><code>countChars(inputId, countId)</code> — Live character counter for textarea fields.</li>
+</ul>
+
+<h3>Methods Used</h3>
+<ul>
+  <li><code>document.getElementById()</code>, <code>document.querySelector()</code>, <code>document.querySelectorAll()</code></li>
+  <li><code>element.classList.add/remove/toggle()</code> — For dynamic class manipulation.</li>
+  <li><code>Array.prototype.map()</code>, <code>.filter()</code>, <code>.forEach()</code>, <code>.join()</code> — For data-driven rendering.</li>
+  <li><code>new Set()</code> — For managing selected symptoms and deduplicating county list.</li>
+  <li><code>setInterval()</code> / <code>clearInterval()</code> — For audio progress simulation.</li>
+  <li><code>new Date()</code>, <code>toISOString()</code> — For daily tip rotation and minimum appointment date.</li>
+  <li>RegEx — <code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code> for email validation; phone regex for Kenyan number format.</li>
+</ul>
+
+<h2>5. Client/Server Architecture</h2>
+<p>HealthKenya follows a standard client/server web architecture:</p>
+<table>
+  <tr><th>Layer</th><th>Technology</th><th>Role</th></tr>
+  <tr><td>Client Side</td><td>HTML5, CSS3, JavaScript (ES6)</td><td>Renders the UI, handles user interactions, validates input before submission.</td></tr>
+  <tr><td>Server Side (planned)</td><td>Node.js / PHP</td><td>Processes form submissions, manages appointment bookings, serves dynamic health data from a database.</td></tr>
+  <tr><td>Database (planned)</td><td>MySQL / MongoDB</td><td>Stores user appointments, contact submissions, health facility data, and analytics.</td></tr>
+  <tr><td>CDN</td><td>Google Fonts</td><td>Delivers fonts (DM Serif Display, DM Sans) from a distributed content delivery network.</td></tr>
+</table>
+<p>All current interactivity is client-side. In a production deployment, form submissions would POST to a server endpoint, which would send confirmation emails via SMTP and store records in a database.</p>
+
+<h2>6. Web Hosting Options</h2>
+
+<div class="hosting-row">
+  <h3>Shared Hosting</h3>
+  <p><strong>Provider examples:</strong> Truehost Kenya (KSh 250/month), HostPinnacle, SasaHost.</p>
+  <p>HealthKenya's static HTML/CSS/JS files would be uploaded via cPanel's File Manager or FTP. A domain like <em>healthkenya.co.ke</em> would be registered through the Kenya Network Information Centre (KENIC) for approximately KSh 1,000/year. Shared hosting is ideal for the current project scale — low cost, easy management, sufficient for under 10,000 monthly visitors. <strong>Limitation:</strong> Resources are shared; performance degrades under heavy traffic.</p>
+</div>
+
+<div class="hosting-row">
+  <h3>Dedicated Server</h3>
+  <p><strong>Provider examples:</strong> AWS EC2, Azure Virtual Machines, Liquid Telecom Kenya.</p>
+  <p>As traffic grows (100,000+ monthly users), HealthKenya would migrate to a dedicated server. This provides full root access, dedicated CPU/RAM, and ability to install custom software (Node.js, nginx, SSL). A dedicated server also enables running the appointment management backend, database server, and API layer. <strong>Cost:</strong> KSh 15,000–50,000/month. Requires a server administrator.</p>
+</div>
+
+<div class="hosting-row">
+  <h3>Application Server</h3>
+  <p><strong>Examples:</strong> AWS Elastic Beanstalk, Google App Engine, Heroku.</p>
+  <p>An application server environment is appropriate when deploying the Node.js/Express backend for HealthKenya. It auto-scales with traffic, handles load balancing, and integrates with managed databases (AWS RDS). The symptom checker API and appointment booking system would run as RESTful endpoints. This model separates concerns: static files served via CDN (e.g., Cloudflare), dynamic logic via the application server.</p>
+</div>
+
+<h2>7. Emerging Trends in Internet Programming</h2>
+
+<table>
+  <tr><th>Trend</th><th>Implementation in HealthKenya</th></tr>
+  <tr><td>Responsive Design</td><td>CSS Grid with <code>auto-fit/minmax</code>, media queries for mobile layouts, fluid typography, and viewport meta tag ensure the site works on all screen sizes — critical for Kenya's predominantly mobile user base.</td></tr>
+  <tr><td>Progressive Web App (PWA)</td><td>Planned: a Service Worker and Web App Manifest would enable offline access to health information — vital for rural users with intermittent connectivity.</td></tr>
+  <tr><td>API Integration</td><td>The symptom checker is designed to connect to a RESTful health API. The facility finder would integrate the Google Maps JavaScript API for real-time location services.</td></tr>
+  <tr><td>AI & Machine Learning</td><td>The AI symptom checker referenced on the Home page represents integration with NLP-based diagnostic APIs, a growing trend in digital health platforms globally.</td></tr>
+  <tr><td>CSS Custom Properties</td><td>All styling uses CSS variables (<code>:root</code>) for consistent theming and easy dark-mode adaptation — a modern best practice replacing hardcoded color values.</td></tr>
+  <tr><td>Web Accessibility (WCAG)</td><td>Semantic HTML, ARIA-compatible structure, sufficient color contrast, and keyboard-navigable forms align with WCAG 2.1 accessibility standards.</td></tr>
+</table>
+
+<h2>8. Conclusion</h2>
+<p>HealthKenya demonstrates a comprehensive application of Internet Programming concepts within a meaningful, real-world context. The system addresses a genuine public health need in Kenya by making medical information freely accessible and interactive. All five pages are interconnected through consistent navigation, share a unified visual design, and incorporate HTML structure, CSS styling, and JavaScript functionality as required by the course outline. Each page includes the required footer with student name, registration number, and copyright symbol.</p>
+<p>The project showcases client-side programming with dynamic content rendering, form validation with regular expressions, DOM manipulation, and event-driven interactions — while also discussing server-side architecture, hosting strategies, and emerging web technologies as a foundation for future production deployment.</p>
+
+<hr style="margin:2.5rem 0;border:none;border-top:1px solid var(--border);">
+<p style="text-align:center;font-size:0.85rem;color:var(--muted);">
+  <strong style="color:var(--text);">Samuel Mugo</strong> &nbsp;|&nbsp; Reg No: BCS-05-0044/2024 &nbsp;|&nbsp; &copy; 2026 HealthKenya. All rights reserved.
+</p>
+</body>
+</html>

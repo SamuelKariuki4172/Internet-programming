@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthKenya – Your Health Information Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b4a;
+    --green-mid: #2d8f64;
+    --green-light: #e8f5ee;
+    --green-pale: #f4fbf7;
+    --accent: #e8533a;
+    --gold: #c9933a;
+    --text: #1a1f1c;
+    --muted: #556b61;
+    --border: #d0e6d8;
+    --white: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); }
+
+  /* NAV */
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon { width: 36px; height: 36px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .logo-text { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--green); }
+  .logo-text span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; font-size: 0.9rem; font-weight: 500; color: var(--muted); transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--green); }
+  .nav-cta { background: var(--green); color: white; padding: 8px 20px; border-radius: 6px; text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: background 0.2s; }
+  .nav-cta:hover { background: var(--green-mid); }
+
+  /* HERO */
+  .hero { padding: 140px 2rem 80px; background: linear-gradient(135deg, var(--green-pale) 0%, #fff 60%); position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; right: -100px; top: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(26,107,74,0.08) 0%, transparent 70%); border-radius: 50%; }
+  .hero-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-tag { display: inline-block; background: var(--green-light); color: var(--green); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 14px; border-radius: 99px; margin-bottom: 1.5rem; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: 3.2rem; line-height: 1.15; margin-bottom: 1.2rem; color: var(--text); }
+  .hero h1 em { color: var(--green); font-style: italic; }
+  .hero p { font-size: 1.05rem; color: var(--muted); line-height: 1.75; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--green); color: white; padding: 13px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s; display: inline-block; }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
+  .btn-secondary { background: transparent; color: var(--green); padding: 13px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 2px solid var(--green); transition: all 0.2s; display: inline-block; }
+  .btn-secondary:hover { background: var(--green-light); }
+  .hero-visual { position: relative; }
+  .hero-card { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: 0 20px 60px rgba(26,107,74,0.1); }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .stat-box { background: var(--green-pale); border-radius: 10px; padding: 1rem; text-align: center; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--green); }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .tip-card { background: var(--green); color: white; border-radius: 10px; padding: 1rem 1.2rem; display: flex; align-items: flex-start; gap: 12px; }
+  .tip-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .tip-text { font-size: 0.88rem; line-height: 1.5; opacity: 0.92; }
+  .tip-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; margin-bottom: 3px; }
+
+  /* QUICK LINKS */
+  .quick { max-width: 1100px; margin: 0 auto; padding: 4rem 2rem; }
+  .quick h2 { font-family: 'DM Serif Display', serif; font-size: 2rem; margin-bottom: 0.5rem; }
+  .quick p { color: var(--muted); margin-bottom: 2rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; text-decoration: none; color: var(--text); transition: all 0.2s; }
+  .card:hover { border-color: var(--green); box-shadow: 0 8px 30px rgba(26,107,74,0.12); transform: translateY(-2px); }
+  .card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .card p { font-size: 0.84rem; color: var(--muted); }
+
+  /* HEALTH TIP TICKER */
+  .ticker { background: var(--green); color: white; padding: 1rem 0; overflow: hidden; }
+  .ticker-inner { display: flex; gap: 3rem; animation: scroll 25s linear infinite; white-space: nowrap; }
+  .ticker-item { font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+  .ticker-item::before { content: '♥'; color: rgba(255,255,255,0.5); }
+  @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ALERT BANNER */
+  .alert { background: #fff8e6; border: 1px solid #f0d080; border-radius: 10px; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 12px; margin: 0 2rem 2rem; max-width: 1100px; margin: 2rem auto; }
+  .alert-icon { font-size: 1.3rem; }
+  .alert-text { font-size: 0.9rem; color: #7a5c00; }
+  .alert-text strong { color: #5a4000; }
+  .alert .close-btn { margin-left: auto; background: none; border: none; cursor: pointer; font-size: 1.1rem; color: #7a5c00; }
+
+  /* FOOTER */
+  footer { background: var(--text); color: rgba(255,255,255,0.7); text-align: center; padding: 2rem; font-size: 0.85rem; margin-top: 4rem; }
+  footer strong { color: white; }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; margin: 0 0.5rem; }
+  footer a:hover { color: white; }
+  .footer-links { margin-bottom: 0.8rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+      <span class="logo-text">Health<span>Kenya</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Book Appointment</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">🇰🇪 Kenya's Health Information Portal</div>
+      <h1>Your Guide to <em>Better Health</em> in Kenya</h1>
+      <p>Access trusted health information, locate nearby clinics, learn about common illnesses, and connect with medical professionals — all in one place.</p>
+      <div class="hero-btns">
+        <a href="services.html" class="btn-primary">Explore Services</a>
+        <a href="contact.html" class="btn-secondary">Find a Doctor</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-num">47M+</div><div class="stat-lbl">Kenyans Served</div></div>
+          <div class="stat-box"><div class="stat-num">290+</div><div class="stat-lbl">Health Facilities</div></div>
+          <div class="stat-box"><div class="stat-num">24/7</div><div class="stat-lbl">Information Access</div></div>
+          <div class="stat-box"><div class="stat-num">Free</div><div class="stat-lbl">Always Free</div></div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">💡</div>
+          <div>
+            <div class="tip-label">Health Tip of the Day</div>
+            <div class="tip-text" id="dailyTip">Loading today's tip...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner" id="tickerContent"></div>
+</div>
+
+<div style="max-width:1100px;margin:2rem auto;padding:0 2rem;" id="alertBox">
+  <div class="alert">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-text"><strong>Health Advisory:</strong> Malaria cases are elevated in coastal counties this season. Use treated mosquito nets and seek care promptly if you develop fever. <a href="services.html" style="color:#7a5c00;font-weight:600;">Learn more →</a></div>
+    <button class="close-btn" onclick="document.getElementById('alertBox').style.display='none'">✕</button>
+  </div>
+</div>
+
+<section class="quick">
+  <h2>What Are You Looking For?</h2>
+  <p>Navigate to the section that best fits your needs.</p>
+  <div class="cards">
+    <a href="about.html" class="card">
+      <div class="card-icon">🏥</div>
+      <h3>About Us</h3>
+      <p>Our mission, team, and impact across Kenya</p>
+    </a>
+    <a href="services.html" class="card">
+      <div class="card-icon">🩺</div>
+      <h3>Health Services</h3>
+      <p>Browse clinics, specialists, and treatments</p>
+    </a>
+    <a href="gallery.html" class="card">
+      <div class="card-icon">📸</div>
+      <h3>Media Gallery</h3>
+      <p>Health awareness images, videos & audio</p>
+    </a>
+    <a href="contact.html" class="card">
+      <div class="card-icon">📞</div>
+      <h3>Contact & Book</h3>
+      <p>Reach us or book an appointment online</p>
+    </a>
+    <a href="services.html#emergency" class="card" style="border-color:#e8533a;">
+      <div class="card-icon">🚨</div>
+      <h3>Emergency</h3>
+      <p>Emergency contacts & nearest hospitals</p>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Home</a> <a href="about.html">About</a> <a href="services.html">Services</a> <a href="gallery.html">Gallery</a> <a href="contact.html">Contact</a>
+  </div>
+  <strong>Samuel Mugo</strong> &nbsp;|&nbsp; Reg No: BCS-05-0044/2024 &nbsp;|&nbsp; &copy; 2026 HealthKenya. All rights reserved.
+</footer>
+
+<script>
+  const tips = [
+    "Drink at least 8 glasses of clean water daily to stay hydrated.",
+    "Wash your hands with soap before eating and after using the toilet.",
+    "Sleep under a treated mosquito net every night to prevent malaria.",
+    "Attend antenatal clinics regularly if you are pregnant.",
+    "Exercise for at least 30 minutes every day to maintain a healthy heart.",
+    "Eat a balanced diet with plenty of fruits and vegetables.",
+    "Visit a health facility for regular blood pressure and sugar checks.",
+  ];
+  const tickerItems = [
+    "Drink clean water daily", "Wash hands regularly", "Eat balanced meals",
+    "Exercise 30 min/day", "Sleep 7–8 hours", "Attend clinic checkups",
+    "Use mosquito nets", "Vaccinate your children", "Know your HIV status",
+    "Drink clean water daily", "Wash hands regularly", "Eat balanced meals",
+    "Exercise 30 min/day", "Sleep 7–8 hours", "Attend clinic checkups",
+    "Use mosquito nets", "Vaccinate your children", "Know your HIV status",
+  ];
+  document.getElementById('dailyTip').textContent = tips[new Date().getDay() % tips.length];
+  document.getElementById('tickerContent').innerHTML = tickerItems.map(t => `<span class="ticker-item">${t}</span>`).join('');
+</script>
+</body>
+</html>
